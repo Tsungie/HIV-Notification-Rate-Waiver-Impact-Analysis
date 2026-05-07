@@ -134,7 +134,8 @@ with st.sidebar:
     st.markdown("**Analysis period**")
     period_col1, period_col2 = st.columns(2)
     with period_col1:
-        start_label = st.selectbox("From", qlabel_options, index=0)
+        default_start = "2024 Jan-Mar" if "2024 Jan-Mar" in qlabel_options else qlabel_options[0]
+        start_label = st.selectbox("From", qlabel_options, index=qlabel_options.index(default_start))
     with period_col2:
         end_label   = st.selectbox("To",   qlabel_options, index=len(qlabel_options)-1)
 
@@ -148,7 +149,7 @@ with st.sidebar:
         st.stop()
 
     st.markdown("---")
-    st.markdown("**Waiver cut-off:** 2025 Q1")
+    st.markdown("**Waiver cut-off:** January 2025")
     st.caption("Data: Impilo EHR | Zim-TTECH")
 
 if not sel_provinces:
@@ -454,8 +455,8 @@ if view_mode.startswith("Aggregated") and len(sel_provinces) > 1:
 else:
     st.plotly_chart(make_individual_trend(sel_provinces), use_container_width=True)
     if len(sel_provinces) > 1:
-        with st.expander("Also show aggregated combined view"):
-            st.plotly_chart(make_aggregated_trend(), use_container_width=True)
+        st.markdown("**Combined view — all selected provinces**")
+        st.plotly_chart(make_aggregated_trend(), use_container_width=True)
 
 # ── Summary table ──────────────────────────────────────────────────────────────
 st.markdown("<div class='section-header'>📋 Summary Table</div>", unsafe_allow_html=True)
@@ -574,4 +575,4 @@ def build_table():
 
 components.html(build_table(), height=80 + (len(sel_provinces) + 2) * 50, scrolling=False)
 
-st.caption(f"Source: Impilo EHR | Zim-TTECH | Waiver cut-off: 2025 Q1 | Extracted: {date.today().strftime('%d %b %Y')} | Period: {start_label} to {end_label}")
+st.caption(f"Source: Impilo EHR | Zim-TTECH | Waiver cut-off: January 2025 | Extracted: {date.today().strftime('%d %b %Y')} | Period: {start_label} to {end_label}")
